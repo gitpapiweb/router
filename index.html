@@ -34,27 +34,51 @@
       font: 16px/1.6 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
-    body::before {
+    .background-scenes {
       position: fixed;
       z-index: -1;
-      inset: -8vh -8vw;
-      content: "";
+      inset: 0;
+      overflow: hidden;
       pointer-events: none;
+    }
+
+    .background-scenes::after {
+      position: absolute;
+      inset: 0;
+      content: "";
       background-image:
         radial-gradient(ellipse at 50% -18%, rgba(119, 70, 207, .24), transparent 55%),
         radial-gradient(ellipse at 5% 45%, rgba(26, 160, 194, .08), transparent 40%),
-        linear-gradient(180deg, rgba(8, 7, 19, .14), rgba(8, 7, 19, .62)),
-        url("assets/tech-background.svg");
-      background-position: center top, left center, center, center top;
-      background-size: auto, auto, auto, cover;
+        linear-gradient(180deg, rgba(8, 7, 19, .24), rgba(8, 7, 19, .78));
+      background-position: center top, left center, center;
       background-repeat: no-repeat;
-      transform: scale(1.04);
-      animation: background-zoom 22s ease-in-out infinite;
     }
 
-    @keyframes background-zoom {
-      0%, 100% { transform: scale(1.04); }
-      50% { transform: scale(1.12); }
+    .background-scene {
+      position: absolute;
+      inset: -8vh -8vw;
+      opacity: 0;
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      animation: ken-burns 36s ease-in-out infinite;
+      will-change: transform, opacity;
+    }
+
+    .background-scene--orbit {
+      background-image: url("assets/fondo/papiweb_satelite_orbita.gif");
+      opacity: 1;
+    }
+
+    .background-scene--realista {
+      background-image: url("assets/fondo/papiweb_satelite_realista.gif");
+      animation-delay: -18s;
+    }
+
+    @keyframes ken-burns {
+      0%, 100% { opacity: 1; transform: scale(1.04) translate3d(0, 0, 0); }
+      42% { opacity: 1; transform: scale(1.14) translate3d(-1.5%, -1%, 0); }
+      50%, 92% { opacity: 0; transform: scale(1.16) translate3d(-2%, -1.5%, 0); }
     }
 
     a { color: var(--cyan); }
@@ -304,11 +328,15 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; }
-      body::before { animation: none; }
+      .background-scene { animation: none; }
     }
   </style>
 </head>
 <body>
+  <div class="background-scenes" aria-hidden="true">
+    <div class="background-scene background-scene--orbit"></div>
+    <div class="background-scene background-scene--realista"></div>
+  </div>
   <header class="topbar shell">
     <a class="wordmark" href="#inicio" aria-label="Papiweb, inicio">Papi<span>web</span></a>
     <div class="top-actions">
