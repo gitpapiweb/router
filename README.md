@@ -16,7 +16,8 @@ La clave API no debe incluirse en HTML ni subirse al repositorio.
 
 ## Ejecutar la CLI localmente
 
-Requiere Python y una clave de OpenRouter configurada en el equipo local.
+Requiere Python, las dependencias del proyecto y una clave de OpenRouter configurada en el equipo local.
+Instala las dependencias, incluido el cliente OpenAI usado para conectar con OpenRouter, desde la raíz del proyecto:
 
 ```bash
 python -m pip install -r requirements.txt
