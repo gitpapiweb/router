@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1100" fill="none">
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="1600" y2="1100" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0b1021"/>
+      <stop offset=".52" stop-color="#080713"/>
+      <stop offset="1" stop-color="#100a20"/>
+    </linearGradient>
+    <radialGradient id="aura" cx="0" cy="0" r="1" gradientTransform="matrix(0 540 -760 0 1060 250)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6947b8" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#6947b8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cyan-line" x1="120" y1="850" x2="1450" y2="220" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5ee7ff" stop-opacity="0"/>
+      <stop offset=".48" stop-color="#5ee7ff" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#a477ff" stop-opacity=".12"/>
+    </linearGradient>
+    <linearGradient id="violet-line" x1="1600" y1="380" x2="120" y2="950" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ff62c4" stop-opacity="0"/>
+      <stop offset=".52" stop-color="#a477ff" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#5ee7ff" stop-opacity=".08"/>
+    </linearGradient>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M64 0H0V64" stroke="#9db4ff" stroke-opacity=".055"/>
+      <circle cx="1" cy="1" r="1" fill="#9db4ff" fill-opacity=".12"/>
+    </pattern>
+    <filter id="soft-glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+  </defs>
+  <path fill="url(#base)" d="M0 0h1600v1100H0z"/>
+  <path fill="url(#aura)" d="M0 0h1600v1100H0z"/>
+  <path fill="url(#grid)" d="M0 0h1600v1100H0z"/>
+  <g stroke="url(#cyan-line)" stroke-width="1.5">
+    <path d="M-90 760c230-190 372-185 565-39 155 117 225 145 380 20 180-145 275-343 535-305 117 17 186 80 300 56"/>
+    <path d="M-60 830c215-159 356-152 532-25 173 125 259 169 435 27 166-134 275-305 503-282 114 12 203 71 282 44"/>
+    <path d="M-40 906c206-136 336-128 497-14 186 132 295 178 485 30 157-122 278-269 474-248 91 10 181 51 254 26"/>
+  </g>
+  <g stroke="url(#violet-line)" stroke-width="1.2">
+    <path d="M1700 245c-224 90-330 220-495 190-181-33-223-161-405-140-162 18-276 169-442 154-139-13-230-107-407-43"/>
+    <path d="M1680 320c-204 73-313 180-474 157-173-25-230-138-393-118-150 19-271 151-423 136-144-14-231-87-390-35"/>
+  </g>
+  <g fill="#5ee7ff" fill-opacity=".7">
+    <circle cx="255" cy="721" r="3"/>
+    <circle cx="475" cy="740" r="2.5"/>
+    <circle cx="858" cy="782" r="3"/>
+    <circle cx="1105" cy="596" r="2.5"/>
+    <circle cx="1312" cy="450" r="3"/>
+    <circle cx="1010" cy="295" r="2.5"/>
+    <circle cx="696" cy="322" r="2"/>
+  </g>
+  <g fill="#5ee7ff" fill-opacity=".18" filter="url(#soft-glow)">
+    <circle cx="255" cy="721" r="10"/>
+    <circle cx="475" cy="740" r="9"/>
+    <circle cx="858" cy="782" r="10"/>
+    <circle cx="1105" cy="596" r="9"/>
+    <circle cx="1312" cy="450" r="10"/>
+    <circle cx="1010" cy="295" r="9"/>
+    <circle cx="696" cy="322" r="8"/>
+  </g>
+</svg>
