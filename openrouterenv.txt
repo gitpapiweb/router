@@ -1,0 +1,5 @@
+$env:OPENROUTER_API_KEY="sk--------------------"
+# debes configurar una API key válida y activa de OpenRouter
+# debes instalar las dependencias necesarias de OpenRouter antes de ejecutar la aplicación
+# ejecuta desde la carpeta del proyecto:
+# python -m pip install -r requirements.txt
