@@ -343,7 +343,7 @@
       <a class="button" href="#conexion">Cómo funciona</a>
       <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false">
         <span aria-hidden="true">♫</span>
-        <span id="sound-label">Activar FX sonido</span>
+        <span id="sound-label">Activar sonido</span>
       </button>
     </div>
   </header>
@@ -449,21 +449,24 @@
     <span>Una experiencia web. Una CLI que corre en tu equipo.</span>
   </footer>
   <p class="sr-only" id="sound-status" aria-live="polite"></p>
+  <audio
+    id="ambient-audio"
+    src="assets/sound/the_mountain-moon-mission-141478.mp3"
+    loop
+    preload="none"
+  ></audio>
 
   <script>
     (() => {
       const toggle = document.getElementById("sound-toggle");
       const label = document.getElementById("sound-label");
       const status = document.getElementById("sound-status");
+      const ambientAudio = document.getElementById("ambient-audio");
       const AudioContext = window.AudioContext || window.webkitAudioContext;
       let audioContext;
       let soundEnabled = false;
 
-      if (!AudioContext) {
-        toggle.disabled = true;
-        status.textContent = "Los efectos de sonido no están disponibles en este navegador.";
-        return;
-      }
+      ambientAudio.volume = 0.24;
 
       function playFx() {
         if (!soundEnabled || !audioContext) return;
@@ -485,18 +488,49 @@
       }
 
       toggle.addEventListener("click", async () => {
-        soundEnabled = !soundEnabled;
         if (soundEnabled) {
-          audioContext ||= new AudioContext();
-          await audioContext.resume();
+          soundEnabled = false;
+          ambientAudio.pause();
+        } else {
+          toggle.disabled = true;
+          try {
+            if (AudioContext) {
+              audioContext ||= new AudioContext();
+              await audioContext.resume();
+            }
+            await ambientAudio.play();
+            soundEnabled = true;
+          } catch (error) {
+            ambientAudio.pause();
+            console.error("No se pudo activar el audio ambiental.", error);
+            toggle.setAttribute("aria-pressed", "false");
+            label.textContent = "Activar sonido";
+            status.textContent = "No se pudo activar el sonido. Revisa que el archivo esté disponible y vuelve a intentar.";
+            toggle.disabled = false;
+            return;
+          }
+          toggle.disabled = false;
         }
 
         toggle.setAttribute("aria-pressed", String(soundEnabled));
-        label.textContent = soundEnabled ? "FX sonido activados" : "Activar FX sonido";
-        status.textContent = soundEnabled
-          ? "Efectos de sonido activados."
-          : "Efectos de sonido desactivados.";
-        playFx();
+        label.textContent = soundEnabled ? "Desactivar sonido" : "Activar sonido";
+        if (soundEnabled) {
+          status.textContent = AudioContext
+            ? "Sonido ambiental y efectos activados."
+            : "Sonido ambiental activado; los efectos no están disponibles en este navegador.";
+          playFx();
+        } else {
+          status.textContent = "Sonido desactivado.";
+        }
+      });
+
+      ambientAudio.addEventListener("error", () => {
+        if (!soundEnabled) return;
+        soundEnabled = false;
+        toggle.setAttribute("aria-pressed", "false");
+        label.textContent = "Activar sonido";
+        status.textContent = "No se pudo reproducir el archivo de sonido.";
+        console.error("Error al reproducir el audio ambiental.", ambientAudio.error);
       });
 
       document.addEventListener("click", (event) => {
